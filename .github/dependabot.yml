@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # The JS SDK driver. Minor and patch updates arrive as one pull request.
+  - package-ecosystem: npm
+    directory: /src/mcp_exit_test/sdk
+    schedule:
+      interval: monthly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  # The actions are pinned to commits, so updates have to come as pull requests.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
